@@ -1,11 +1,19 @@
 import React, { useId, useRef } from 'react';
-import { cvVersions } from '../data/cvs';
+import { cvTracks } from '../data/cvs';
 
 function DocumentIcon({ className }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" />
       <path d="M14 3v6h6M8 13h8M8 17h5" />
+    </svg>
+  );
+}
+
+function ExternalIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3h7v7M21 3l-9 9M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
     </svg>
   );
 }
@@ -64,33 +72,35 @@ export default function CvChooser() {
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
             <DocumentIcon className="h-7 w-7" />
           </div>
-          <h2 id={`${dialogId}-title`} className="text-2xl font-bold">My CV</h2>
+          <h2 id={`${dialogId}-title`} className="text-2xl font-bold">My CVs</h2>
           <p id={`${dialogId}-description`} className="mt-2 text-sm leading-6 text-gray-600">
-            Choose the level of detail you need.
+            Choose a focus area and the level of detail you need.
           </p>
 
-          <ul aria-label="CV versions" className="mt-6 space-y-3">
-            {cvVersions.map((version, index) => (
-              <li key={version.id}>
-                <a
-                  ref={index === 0 ? firstOptionRef : null}
-                  href={version.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${version.title.toLowerCase()} (PDF, opens in a new tab)`}
-                  className="group flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 hover:border-blue-400 hover:bg-blue-50/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <h3 className="font-semibold text-gray-900 group-hover:text-blue-800">{version.title}</h3>
-                      <span className="text-xs text-gray-500">{version.pages} {version.pages === 1 ? 'page' : 'pages'} · PDF</span>
-                    </div>
-                    <p className="mt-1.5 text-sm leading-6 text-gray-600">{version.description}</p>
-                  </div>
-                  <svg className="h-5 w-5 shrink-0 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M14 3h7v7M21 3l-9 9M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
-                  </svg>
-                </a>
+          <ul aria-label="CV focus areas" className="mt-6 space-y-3">
+            {cvTracks.map((track, trackIndex) => (
+              <li
+                key={track.id}
+                className="rounded-xl border border-gray-200 bg-white p-4"
+              >
+                <h3 className="font-semibold text-gray-900">{track.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-gray-600">{track.description}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {track.versions.map((version, versionIndex) => (
+                    <a
+                      key={version.id}
+                      ref={trackIndex === 0 && versionIndex === 0 ? firstOptionRef : null}
+                      href={version.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${track.title} ${version.label} (${version.pages} ${version.pages === 1 ? 'page' : 'pages'} PDF, opens in a new tab)`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    >
+                      <span>{version.label}</span>
+                      <ExternalIcon className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+                    </a>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
