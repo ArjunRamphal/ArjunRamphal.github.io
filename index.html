@@ -3,24 +3,14 @@
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4GB0RY9RZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-R4GB0RY9RZ');
-    </script>
     <meta charset="UTF-8" />
-    <!-- Establish early connection to Unsplash for LCP image -->
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <!-- Preload LCP background image to bypass JS execution delay -->
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" fetchpriority="high" />
-    <!-- Preload profile picture to bypass JS execution delay -->
-    <link rel="preload" as="image" href="/assets/1727090543636-sLh7xTPz.jpg" fetchpriority="high" />
+    <!-- Preload self-hosted LCP hero background and profile picture -->
+    <link rel="preload" as="image" href="/assets/hero-bg-b0SzRtUg.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/1727090543636-BR0BSRMg.webp" fetchpriority="high" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Sentinel: Hardened CSP with base-uri, object-src, and form-action to mitigate injection risks, and upgrade-insecure-requests -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' ws: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; object-src 'none'; form-action 'none'; upgrade-insecure-requests;" />
+    <!-- Sentinel: Production CSP injected via vite.config.js (strict script-src without unsafe-inline/unsafe-eval) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; object-src 'none'; form-action 'none'; upgrade-insecure-requests;" />
     <!-- Sentinel: Referrer-Policy to prevent leaking sensitive paths to external domains -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Arjun Ramphal | Computer Science Graduate</title>
@@ -43,8 +33,8 @@
     <meta name="twitter:description" content="Software development, AI and cybersecurity. Explore my projects, education, certifications and CVs." />
     <meta name="twitter:image" content="https://arjunramphal.github.io/social-preview.png" />
     <meta name="twitter:image:alt" content="Arjun Ramphal, Computer Science Graduate. Software development, AI and cybersecurity." />
-    <script type="module" crossorigin src="/assets/index-BZW8rBCN.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CW9WZMiO.css">
+    <script type="module" crossorigin src="/assets/index-C8rMUFPh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Di0ZtCtF.css">
   </head>
   <body>
     <div id="root"></div>
