@@ -59,13 +59,15 @@ describe('Project sorting', () => {
     const user = userEvent.setup();
     render(<Projects />);
     await user.selectOptions(screen.getByRole('combobox', { name: 'Sort projects' }), 'newest');
-    await user.click(screen.getByRole('button', { name: 'View project details for COMP717' }));
+    const compButton = screen.getByRole('button', { name: 'View project details for COMP717' });
+    await user.click(compButton);
     const dialog = screen.getByRole('dialog', { name: 'COMP717' });
     expect(within(dialog).getByText('Collaborative garden prototype.')).toBeInTheDocument();
     expect(within(dialog).getByText('Live ADC readings')).toBeInTheDocument();
     expect(within(dialog).getByText('Measured watering guidance.')).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: 'Close project details' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(compButton).toHaveFocus();
     await user.click(screen.getByRole('button', { name: 'View project details for Earlier project' }));
     expect(screen.getByRole('dialog', { name: 'Earlier project' })).toBeInTheDocument();
   });

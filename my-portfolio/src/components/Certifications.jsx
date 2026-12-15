@@ -1,7 +1,7 @@
 // src/components/Certifications.jsx
 import React, { memo } from 'react';
-import isc2Badge from '../images/isc2-cc.png';
-import az900Badge from '../images/az-900.png';
+import isc2Badge from '../images/isc2-cc.webp';
+import az900Badge from '../images/az-900.webp';
 
 const certifications = [
   {
@@ -9,6 +9,8 @@ const certifications = [
     issuer: "ISC2",
     description: "Validates foundational knowledge of cybersecurity principles, access controls, network security, and security operations.",
     image: isc2Badge,
+    width: 320,
+    height: 320,
     link: "https://www.credly.com/badges/56fbf132-f640-4076-9590-49a42ded89ce/public_url"
   },
   {
@@ -16,6 +18,8 @@ const certifications = [
     issuer: "Microsoft",
     description: "Demonstrates foundational knowledge of cloud concepts, core Azure services, plus Azure management and governance.",
     image: az900Badge,
+    width: 299,
+    height: 320,
     link: "https://learn.microsoft.com/api/credentials/share/en-us/ArjunRamphal-9610/98EF909F74A30238?sharingId=CA5C0B1FFA1B90"
   }
 ];
@@ -30,9 +34,9 @@ const Certifications = memo(function Certifications() {
       </h2>
 
       <ul className="grid grid-cols-1 gap-6">
-        {certifications.map((cert, index) => (
+        {certifications.map((cert) => (
           <li
-            key={index} 
+            key={cert.title} 
             className="group bg-white border border-gray-100 rounded-xl shadow-sm p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 hover:shadow-md focus-within:shadow-md transition-shadow"
           >
             {/* Badge Image */}
@@ -42,6 +46,8 @@ const Certifications = memo(function Certifications() {
                 src={cert.image} 
                 alt=""
                 aria-hidden="true"
+                width={cert.width}
+                height={cert.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-contain group-hover:scale-105 group-focus-within:scale-105 transition-transform duration-500"
@@ -53,7 +59,7 @@ const Certifications = memo(function Certifications() {
               <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1">
                 {cert.title}
               </h3>
-              <p className="text-blue-600 font-semibold text-sm mb-2">
+              <p className="text-blue-700 font-semibold text-sm mb-2">
                 Issued by {cert.issuer}
               </p>
               <p className="text-gray-600 text-sm mb-4 flex-grow">

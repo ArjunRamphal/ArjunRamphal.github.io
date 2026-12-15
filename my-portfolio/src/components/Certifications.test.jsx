@@ -4,8 +4,8 @@ import { describe, it, expect, vi } from 'vitest';
 import Certifications from './Certifications';
 
 // Mock the image imports
-vi.mock('../images/isc2-cc.png', () => ({ default: 'mock-isc2-image.png' }));
-vi.mock('../images/az-900.png', () => ({ default: 'mock-az900-image.png' }));
+vi.mock('../images/isc2-cc.webp', () => ({ default: 'mock-isc2-image.png' }));
+vi.mock('../images/az-900.webp', () => ({ default: 'mock-az900-image.png' }));
 
 describe('Certifications Component', () => {
   it('renders the heading', () => {

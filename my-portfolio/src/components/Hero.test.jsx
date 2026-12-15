@@ -26,7 +26,7 @@ describe('Hero Component', () => {
 
   it('treats the profile picture as a decorative image', () => {
     const { container } = render(<Hero />);
-    const profilePic = container.querySelector('img[src*="1727090543636.jpg"]');
+    const profilePic = container.querySelector('img[src*="1727090543636.webp"]');
 
     expect(profilePic).toBeInTheDocument();
     expect(profilePic).toHaveAttribute('alt', '');

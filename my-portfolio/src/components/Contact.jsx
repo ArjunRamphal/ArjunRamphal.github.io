@@ -17,7 +17,7 @@ export default function Contact() {
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
               Email me
             </a>
-            <a href={`mailto:${profile.email}`} className="rounded text-sm text-slate-300 underline underline-offset-4 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900">{profile.email}</a>
+            <p className="text-sm text-slate-300 select-all">{profile.email}</p>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)" className="inline-flex items-center gap-1 rounded text-sm font-semibold text-blue-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900">Connect on LinkedIn <ExternalLinkIcon /></a>
           </div>
         </div>

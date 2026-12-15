@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-import profilePic from '../images/1727090543636.jpg';
+import profilePic from '../images/1727090543636.webp';
+import heroBg from '../images/hero-bg.webp';
 import CvChooser from './CvChooser';
 
 // Bolt: Wrapped in React.memo() to prevent unnecessary re-renders when parent component updates
@@ -13,9 +14,11 @@ const Hero = memo(function Hero() {
       <div className="absolute inset-0 z-0">
         {/* Fetch priority high for LCP background image */}
         <img 
-          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+          src={heroBg}
           alt=""
           aria-hidden="true"
+          width={1600}
+          height={1068}
           fetchPriority="high"
           className="w-full h-full object-cover"
         />
@@ -75,14 +78,15 @@ const Hero = memo(function Hero() {
         {/* Image/Avatar Section */}
         <div className="md:w-1/2 mt-10 md:mt-0 flex justify-center">
           <div className="relative w-64 h-64 md:w-80 md:h-80">
-            {/* Bolt: Added will-change-transform to force GPU compositing for the expensive blur and mix-blend-mode animation, reducing CPU/GPU repaint costs on every frame */}
-            <div className="absolute inset-0 bg-blue-600 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob will-change-transform"></div>
+            <div className="absolute inset-0 bg-blue-600 rounded-full mix-blend-multiply filter blur-xl opacity-50" aria-hidden="true"></div>
             
             {/* Fetch priority high for above-the-fold profile picture */}
             <img 
               src={profilePic}
               alt=""
               aria-hidden="true"
+              width={640}
+              height={640}
               fetchPriority="high"
               className="relative w-full h-full rounded-full border-4 border-slate-700 shadow-2xl object-cover bg-slate-800"
             />

@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useId, useMemo, useState } from 'react';
 import ProjectCard from './ProjectCard';
 import { projects } from '../data/projects';
 import ProjectDetails from './ProjectDetails';
@@ -7,6 +7,7 @@ import ProjectDetails from './ProjectDetails';
 const Projects = memo(function Projects() {
   const [sortOrder, setSortOrder] = useState('oldest');
   const [selectedProject, setSelectedProject] = useState(null);
+  const detailsDialogId = useId();
   const sortedProjects = useMemo(() => {
     const ordered = [...projects].sort((a, b) => {
       const startOrder = (a.startDate || a.sortDate || '9999-12').localeCompare(b.startDate || b.sortDate || '9999-12');
@@ -41,10 +42,10 @@ const Projects = memo(function Projects() {
       </p>
       <ul aria-label="Projects list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {sortedProjects.map((project) => (
-          <ProjectCard key={project.id || project.title} project={project} onViewDetails={setSelectedProject} />
+          <ProjectCard key={project.id || project.title} project={project} onViewDetails={setSelectedProject} detailsDialogId={detailsDialogId} />
         ))}
       </ul>
-      <ProjectDetails project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectDetails dialogId={detailsDialogId} project={selectedProject} onClose={() => setSelectedProject(null)} />
     </>
   );
 });

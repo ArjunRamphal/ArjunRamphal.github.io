@@ -2,17 +2,28 @@ import React, { useEffect, useId, useRef } from 'react';
 import ProjectDates from './ProjectDates';
 import ExternalLinkIcon from './ExternalLinkIcon';
 
-export default function ProjectDetails({ project, onClose }) {
+export default function ProjectDetails({ dialogId, project, onClose }) {
   const dialogRef = useRef(null);
   const headingRef = useRef(null);
-  const id = useId();
+  const previousFocusRef = useRef(null);
+  const fallbackId = useId();
+  const id = dialogId || fallbackId;
 
   useEffect(() => {
     if (project && !dialogRef.current.open) {
+      previousFocusRef.current = document.activeElement;
       dialogRef.current.showModal();
       headingRef.current?.focus();
     }
   }, [project]);
+
+  function handleClose() {
+    onClose();
+    if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
+    }
+  }
 
   function closeOnBackdrop(event) {
     if (event.target !== event.currentTarget) return;
@@ -23,7 +34,7 @@ export default function ProjectDetails({ project, onClose }) {
   const details = project?.details;
 
   return (
-    <dialog ref={dialogRef} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onClose={onClose} onClick={closeOnBackdrop} className="fixed inset-0 m-auto h-fit max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-4xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm">
+    <dialog id={id} ref={dialogRef} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onClose={handleClose} onClick={closeOnBackdrop} className="fixed inset-0 m-auto h-fit max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-4xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm">
       {project && (
         <>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-100 bg-white/95 px-6 py-4 backdrop-blur-sm sm:px-8">
@@ -35,13 +46,13 @@ export default function ProjectDetails({ project, onClose }) {
           <div className="p-6 sm:p-8">
             <p className="mb-3 text-sm font-semibold text-blue-700">{details?.context}</p>
             <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold leading-tight outline-none">{project.title}</h2>
-            {project.subtitle && <p className="mt-2 font-medium text-gray-500">{project.subtitle}</p>}
+            {project.subtitle && <p className="mt-2 font-medium text-gray-600">{project.subtitle}</p>}
             <ProjectDates project={project} className="mt-4" />
             <p id={`${id}-description`} className="mt-5 leading-7 text-gray-600">{project.description}</p>
 
             <figure className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
               <img src={project.detailImage || project.image} alt={details?.imageAlt || `${project.title} preview`} className="h-60 sm:h-80 w-full object-contain" decoding="async" />
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white px-4 py-3 text-xs text-gray-500">
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white px-4 py-3 text-xs text-gray-600">
                 <span>{details?.imageCaption || 'Project preview'}</span>
                 <a href={project.detailImage || project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size preview for ${project.title} (opens in a new tab)`} className="inline-flex items-center gap-1 rounded font-semibold text-blue-700 hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">View full-size image <ExternalLinkIcon className="h-3 w-3" /></a>
               </figcaption>
